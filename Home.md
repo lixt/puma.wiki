@@ -71,3 +71,8 @@ Puma客户端接口的设计以灵活性为主，能够为业务方提供最大�
 * 提供确认接口，使客户端能够灵活地掌控确认增量数据的进度
 * 提供回滚接口，使客户端能够灵活地回滚消费增量数据的进度
 
+接口列举如下：
+```
+BinlogMessage get(int batchSize) throws PumaClientException
+```
+
