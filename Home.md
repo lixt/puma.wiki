@@ -1,6 +1,5 @@
 
 # Puma
----
 
 ## Puma设计宗旨
 * 数据库增量数据100%一致性的保证
@@ -73,6 +72,36 @@ Puma客户端接口的设计以灵活性为主，能够为业务方提供最大�
 
 接口列举如下：
 ```
-BinlogMessage get(int batchSize) throws PumaClientException
+BinlogMessage get(int batchSize) throws PumaClientException;
 ```
+
+```
+BinlogMessage get(int batchSize, long timeout, TimeUnit timeUnit) throws PumaClientException;
+```
+
+```
+BinlogMessage getWithAck(int batchSize) throws PumaClientException;
+```
+
+```
+BinlogMessage getWithAck(int batchSize, long timeout, TimeUnit timeUnit) throws PumaClientException;
+```
+
+```
+void ack(BinlogInfo binlogInfo) throws PumaClientException;
+```
+
+```
+void rollback(BinlogInfo binlogInfo) throws PumaClientException;
+```
+
+## Puma客户端通信方式
+Puma客户端与服务端之间的通信，选择了HTTP长轮询的方式。
+* 当服务端没有数据提供时，连接处于等待状态
+* 当服务端有数据时，立即返回数据
+
+选择HTTP长轮询的方案有以下几个优点：
+* HTTP协议，为今后开发多语言客户端提供了便利
+* 长轮询比一般的客户端轮询节约了资源，减少了对于服务端的压力
+
 
