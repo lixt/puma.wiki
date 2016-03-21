@@ -30,4 +30,7 @@ Puma对于数据库权限的要求：
 
 ## Puma服务端设计
 ![Puma Server](https://github.com/lixt/puma/blob/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server.png)
-
+* Relicator，以socket通信连接上Mysql服务器，以主从同步的协议接受binlog日志
+* Parser，设计初始参考了[https://github.com/whitesock/open-replicator](Open Replicator)
+* Filter，过滤掉不关心的数据库和表，节约之后的存储空间
+* Store，提供了内存和文件两种方式。实时业务走内存模式，文件模式则给客户端rollback提供了更大的时间选择度。
