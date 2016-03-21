@@ -11,6 +11,20 @@
 * 高可运维性，提供接口与数据库管理系统进行联动，尽可能对业务保持透明
 
 ## Puma总体框架
+![Puma框架图](https://github.com/lixt/puma/blob/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Architecture.png)
 
+总体的数据库增量消费流程如下：
+* Puma服务器伪装成Mysql Slave节点，连接上Mysql服务器，接收binlog日志
+* Puma服务器解析，过滤并存储数据库的增量变化
+* Puma客户端连接到Puma服务器，进行数据库增量的消费
 
+## Puma支持范围
+Puma对于数据库的要求：
+* Puma目前只支持Mysql数据库，后续会加入对于其他数据库的支持
+* Mysql支持5.1 - 5.6版本，后续会对5.7版本进行支持
+
+Puma对于数据库权限的要求：
+* Select权限
+* Replication Slave权限
+* Replication Client权限
 
