@@ -63,3 +63,11 @@ Puma服务器检测到实例A下有库a，库b，库c三个任务，且它们解
 ![Puma Server HA](https://github.com/lixt/puma/blob/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server%20HA.png)
 Puma服务器现在暂时只支持冷备的方案，即有多台Puma服务器同时监听一个数据库，如果一台Puma服务器宕机，则客户端连接到其他服务器继续消费。
 Puma客户端的消费信息会被保存在持久化存储中，供所有的Puma服务器共享，完成客户端的切换消费。
+
+## Puma客户端接口设计
+Puma客户端接口的设计以灵活性为主，能够为业务方提供最大的便利性。
+* 提供批量获取功能，提升吞吐率
+* 提供获取超时时间
+* 提供确认接口，使客户端能够灵活地掌控确认增量数据的进度
+* 提供回滚接口，使客户端能够灵活地回滚消费增量数据的进度
+
