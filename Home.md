@@ -59,7 +59,7 @@ Puma伪装成Slave，连接上Mysql服务器，但是Mysql服务器并不能无�
 Puma服务器检测到实例A下有库a，库b，库c三个任务，且它们解析的进度已经接近，就会尝试将它们合并到一起。这样只有1台Puma服务器会连接到Mysql服务器。
 
 ## Puma服务器高可用性
-![Puma Server HA](https://github.com/lixt/puma/blob/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server%20HA.png)
+![Puma Server HA](https://raw.githubusercontent.com/lixt/puma/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server%20HA.png)
 Puma服务器现在暂时只支持冷备的方案，即有多台Puma服务器同时监听一个数据库，如果一台Puma服务器宕机，则客户端连接到其他服务器继续消费。
 Puma客户端的消费信息会被保存在持久化存储中，供所有的Puma服务器共享，完成客户端的切换消费。
 
