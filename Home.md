@@ -28,3 +28,6 @@ Puma对于数据库权限的要求：
 * Replication Slave权限
 * Replication Client权限
 
+## Puma服务端设计
+![Puma Server](https://github.com/lixt/puma/blob/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server.png)
+
