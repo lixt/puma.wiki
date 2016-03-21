@@ -28,7 +28,7 @@ Puma对于数据库权限的要求：
 * Replication Client权限
 
 ## Puma服务端设计
-![Puma Server](https://github.com/lixt/puma/blob/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server.png)
+![Puma Server](https://raw.githubusercontent.com/lixt/puma/alarm/utils/src/main/java/com/dianping/puma/utils/images/Puma%20Server.png)
 * Relicator，以socket通信连接上Mysql服务器，以主从同步的协议接受binlog日志
 * Parser，设计初始参考了[https://github.com/whitesock/open-replicator](Open Replicator)
 * Filter，过滤掉不关心的数据库和表，节约之后的存储空间
